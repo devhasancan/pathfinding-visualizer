@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Custom cell animations */
+@keyframes visitedPulse {
+  0% { background-color: #3b82f6; transform: scale(0.3); border-radius: 50%; }
+  50% { background-color: #60a5fa; transform: scale(1.1); }
+  100% { background-color: #93c5fd; transform: scale(1); border-radius: 0; }
+}
+
+@keyframes pathTrace {
+  0% { background-color: #fbbf24; transform: scale(0.3); border-radius: 50%; }
+  50% { background-color: #fde68a; transform: scale(1.15); }
+  100% { background-color: #fcd34d; transform: scale(1); border-radius: 0; }
+}
+
+@keyframes noPathFlash {
+  0% { background-color: #ef4444; }
+  100% { background-color: #fca5a5; }
+}
+
+@keyframes wallPlace {
+  0% { transform: scale(0.7); background-color: #4b5563; }
+  100% { transform: scale(1); background-color: #1f2937; }
+}
+
+.cell-visited {
+  animation: visitedPulse 0.35s ease forwards;
+}
+
+.cell-path {
+  animation: pathTrace 0.45s ease forwards;
+}
+
+.cell-nopath {
+  animation: noPathFlash 0.35s ease forwards;
+}
+
+.cell-wall {
+  animation: wallPlace 0.15s ease forwards;
+}
+
+/* Prevent text selection while drawing walls */
+.grid-container {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  margin: 0;
+  background-color: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
